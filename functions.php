@@ -1,15 +1,23 @@
 <?php
 function dbs_cargar_estilos() {
-    $uri = get_stylesheet_directory_uri();
-
     wp_enqueue_style(
         'dbs-roboto',
         'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap',
         [],
         null
     );
-    wp_enqueue_style('dbs-tokens', $uri . '/tokens.css', ['dbs-roboto'], '1.0');
-    wp_enqueue_style('dbs-components', $uri . '/components.css', ['dbs-tokens'], '1.0');
+    wp_enqueue_style(
+        'dbs-tokens',
+        get_theme_file_uri('/tokens.css'),
+        [],
+        '1.0.1'
+    );
+    wp_enqueue_style(
+        'dbs-components',
+        get_theme_file_uri('/components.css'),
+        ['dbs-tokens'],
+        '1.0.1'
+    );
 }
 add_action('wp_enqueue_scripts', 'dbs_cargar_estilos');
 
